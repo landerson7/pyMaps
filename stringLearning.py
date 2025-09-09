@@ -28,4 +28,34 @@ def palindromeCheck(word):
         return True
     else: 
         return False
-    
+
+def domainExtraction(email):
+    domain = email.split("@")
+    return domain[-1]
+
+def firstLastThree(input):
+    return input[0:3:1] + input[len(input)-3:len(input):1]
+
+def secondWordReverse(sentence):
+    counter = 0
+    newSent = ""
+    for word in sentence.split():
+        if counter % 2 != 0:
+            newSent = newSent + " " + word[::-1]
+        else:
+            newSent = newSent + " " + word
+        counter = counter + 1
+    return newSent
+
+def longestWord(sentence):
+    return max(sentence.split(), key = len)
+
+
+def vowelReplacement(sentence):
+    result = ""
+    for ch in sentence:
+        if ch.lower() in "aeiou":  # .lower() to also catch uppercase vowels
+            result += "*"
+        else:
+            result += ch
+    return result
